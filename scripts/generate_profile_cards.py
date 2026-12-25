@@ -292,7 +292,7 @@ def main(placeholders=False):
          "Find hospital beds and match rare blood donors in real time."),
         ("colive", "colive.svg", "CoLive",
          "Search for rooms and connect with potential roommates."),
-        ("wonderLink", "wonderlink.svg", "wonderLink",
+        ("wonderHub", "wonderhub.svg", "wonderHub",
          "Plan trips, schedule activities and split expenses."),
         ("portfolio", "portfolio.svg", "Portfolio",
          "Portfolio website to showcase my skills."),

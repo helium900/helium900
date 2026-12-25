@@ -80,7 +80,7 @@
   <a href="https://github.com/helium900/colive"><img src="./profile/colive.svg" alt="CoLive" width="310" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/helium900/wonderLink"><img src="./profile/wonderlink.svg" alt="wonderLink" width="310" /></a>
+  <a href="https://github.com/helium900/wonderHub"><img src="./profile/wonderhub.svg" alt="wonderHub" width="310" /></a>
   <a href="https://portfolio-helium900s-projects.vercel.app/"><img src="./profile/portfolio.svg" alt="Portfolio" width="310" /></a>
 </p>
 
