@@ -10,7 +10,6 @@
 
 <!-- BADGES -->
 <p align="center">
-  <img src="./profile/views.svg" alt="Profile Views" height="31" />
   <img src="./profile/followers.svg" alt="GitHub Followers" height="31" />
   <img src="https://img.shields.io/github/stars/helium900?label=STARS&amp;style=for-the-badge&amp;labelColor=333B22&amp;color=DBB957&amp;logo=github&amp;logoColor=F2EBD8" alt="GitHub Stars" height="31" />
 </p>
@@ -66,7 +65,7 @@
 
 📈 GitHub Stats
 <p align="center">
-  <img src="./profile/stats.svg" alt="GitHub Stats" width="680" />
+  <a href="https://github.com/helium900?tab=repositories"><img src="./profile/overview.svg" alt="GitHub stats including total repositories" width="680" /></a>
 </p>
 
 🔥 Most Used Languages
@@ -77,11 +76,11 @@
 🚀 Featured Projects
 <!-- No table, no nested Markdown. Two centered project cards per row. -->
 <p align="center">
-  <a href="https://github.com/helium900/chat-application"><img src="./profile/chat.svg" alt="Chat Application" width="310" /></a>
-  <a href="https://github.com/helium900/my-todo"><img src="./profile/todo.svg" alt="Todo Application" width="310" /></a>
+  <a href="https://github.com/helium900/life-link"><img src="./profile/lifelink.svg" alt="LifeLink" width="310" /></a>
+  <a href="https://github.com/helium900/colive"><img src="./profile/colive.svg" alt="CoLive" width="310" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/helium900/Currency-Converter"><img src="./profile/currency.svg" alt="Currency Converter" width="310" /></a>
+  <a href="https://github.com/helium900/wonderLink"><img src="./profile/wonderlink.svg" alt="wonderLink" width="310" /></a>
   <a href="https://portfolio-helium900s-projects.vercel.app/"><img src="./profile/portfolio.svg" alt="Portfolio" width="310" /></a>
 </p>
 

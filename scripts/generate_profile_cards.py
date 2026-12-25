@@ -121,10 +121,10 @@ def create_follower_badge(count):
 
 # ================= GITHUB STATS =================
 
-def create_stats(user, repos):
+def create_stats(user, repos, private_count):
 
     metrics = [
-        ("REPOSITORIES", user.get("public_repos", 0)),
+        ("TOTAL REPOSITORIES", user["public_repos"] + private_count),
         (
             "TOTAL STARS",
             sum(r.get("stargazers_count", 0) for r in repos)
@@ -140,7 +140,7 @@ def create_stats(user, repos):
 
     content += text(
         30, 69,
-        "Public GitHub activity",
+        "Repository total includes public and private projects",
         size=13, color=MUTED
     )
 
@@ -165,7 +165,7 @@ def create_stats(user, repos):
             size=12, color=IVORY
         )
 
-    save_svg("stats.svg", 760, 210, content)
+    save_svg("overview.svg", 760, 210, content)
 
 
 # ================= LANGUAGE CHART =================
@@ -233,14 +233,7 @@ def create_languages(language_counts):
 
 # ================= PROJECT CARDS =================
 
-def create_project_card(repo, filename, title):
-
-    description = (
-        repo.get("description")
-        or "View project on GitHub"
-    )
-
-    description = " ".join(description.split())
+def create_project_card(repo, filename, title, description):
 
     lines = textwrap.wrap(
         description,
@@ -295,14 +288,14 @@ def create_project_card(repo, filename, title):
 def main(placeholders=False):
 
     projects = [
-        ("chat-application", "chat.svg", "Chat Application"),
-        ("my-todo", "todo.svg", "Todo Application"),
-        (
-            "Currency-Converter",
-            "currency.svg",
-            "Currency Converter"
-        ),
-        ("portfolio", "portfolio.svg", "Portfolio"),
+        ("life-link", "lifelink.svg", "LifeLink",
+         "Find hospital beds and match rare blood donors in real time."),
+        ("colive", "colive.svg", "CoLive",
+         "Search for rooms and connect with potential roommates."),
+        ("wonderLink", "wonderlink.svg", "wonderLink",
+         "Plan group trips, schedule activities and split expenses."),
+        ("portfolio", "portfolio.svg", "Portfolio",
+         "Portfolio website to showcase my skills."),
     ]
 
     if placeholders:
@@ -327,25 +320,31 @@ def main(placeholders=False):
         )
 
         save_svg(
-            "stats.svg",
+            "overview.svg",
             760, 210, preview_stats
         )
 
         create_languages(languages)
 
-        for _, filename, title in projects:
+        for _, filename, title, description in projects:
             create_project_card(
                 {
-                    "description": "Awaiting GitHub data refresh",
                     "stargazers_count": "—",
                     "forks_count": "—",
                     "language": "Not yet loaded",
                 },
                 filename,
-                title
+                title,
+                description
             )
 
         return
+
+    # The workflow can only see public repositories. Keep private names out
+    # of the public job and supply only the aggregate count as a variable.
+    private_count = int(os.environ["PRIVATE_REPO_COUNT"])
+    if private_count < 0:
+        raise ValueError("PRIVATE_REPO_COUNT must be nonnegative")
 
     user = fetch(f"/users/{USERNAME}")
 
@@ -360,7 +359,7 @@ def main(placeholders=False):
 
         repositories.extend(
             repo for repo in batch
-            if not repo.get("fork", False)
+            if not repo["private"] and not repo["fork"]
         )
 
         if len(batch) < 100:
@@ -383,11 +382,11 @@ def main(placeholders=False):
         user.get("followers", 0)
     )
 
-    create_stats(user, repositories)
+    create_stats(user, repositories, private_count)
 
     create_languages(languages)
 
-    for repo_name, filename, title in projects:
+    for repo_name, filename, title, description in projects:
 
         repo = next(
             (
@@ -398,11 +397,9 @@ def main(placeholders=False):
         )
 
         if repo is None:
-            repo = fetch(
-                f"/repos/{USERNAME}/{quote(repo_name, safe='')}"
-            )
+            raise ValueError(f"Missing public project: {repo_name}")
 
-        create_project_card(repo, filename, title)
+        create_project_card(repo, filename, title, description)
 
 
 # ================= RUN =================
