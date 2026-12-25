@@ -293,7 +293,7 @@ def main(placeholders=False):
         ("colive", "colive.svg", "CoLive",
          "Search for rooms and connect with potential roommates."),
         ("wonderLink", "wonderlink.svg", "wonderLink",
-         "Plan group trips, schedule activities and split expenses."),
+         "Plan trips, schedule activities and split expenses."),
         ("portfolio", "portfolio.svg", "Portfolio",
          "Portfolio website to showcase my skills."),
     ]
